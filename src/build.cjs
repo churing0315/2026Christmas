@@ -3,14 +3,16 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const encode = file => fs.readFileSync(path.join(root, 'assets', file)).toString('base64');
-// 分享入口地址（页面最终访问地址，含 sharecode 等查询参数）。
-// 更换部署地址时用环境变量 PAGE_URL 覆盖后重新构建：
-// PAGE_URL=https://example.com/invite/ node src/build.cjs
-const pageUrl = process.env.PAGE_URL || 'https://christmas-invite-67794.app.workbuddy.host/?sharecode=Q5PT2BKPDY';
+// 分享入口地址（页面最终访问地址，含查询参数）。
+// 更换部署地址时用环境变量 PAGE_URL 覆盖后重新构建，例如：
+// PAGE_URL=https://example.com/invite/?v=1 node src/build.cjs
+// 默认指向 GitHub Pages：页面与封面图同域名，封面无需参数即可访问。
+const pageUrl = process.env.PAGE_URL || 'https://churing0315.github.io/2026Christmas/?v=2';
+// 微信取图时若丢弃查询参数会取不到图，因此封面地址仅在托管平台要求 sharecode 时才带上该参数。
 const search = new URL(pageUrl).search;
-const imageUrl = new URL('assets/share.jpg', pageUrl);
-imageUrl.search = search;
-// index.html 只放分享卡片 meta 并立即跳转到完整请柬，避免微信爬虫解析 7.6 MB 的单文件；
+const imageUrl = new URL('assets/share-card.jpg', pageUrl);
+imageUrl.search = search.includes('sharecode') ? search : '';
+// index.html 只放分享卡片 meta 并立即跳转到完整请柬，避免微信爬虫解析 5.7 MB 的单文件；
 // 跳转目标保留同一查询参数（托管平台缺少 sharecode 会返回 403）。
 const appHref = encodeURIComponent('圣诞请柬.html') + search;
 const fill = html => html

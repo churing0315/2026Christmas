@@ -1,6 +1,6 @@
 # 猪猪小屋 · 2026 圣诞请柬
 
-用浏览器直接打开 [圣诞请柬.html](./圣诞请柬.html)。插画、贴纸、页面字体和代码都在这一个文件里。`index.html` 是只有 1.7 KB 的分享入口：只带微信卡片所需的 meta 并立即跳转到 `圣诞请柬.html`，避免微信爬虫解析 5.7 MB 的完整单文件。当前微信分享链接由 WorkBuddy 内置托管发布（`https://christmas-invite-67794.app.workbuddy.host/?sharecode=Q5PT2BKPDY`）；GitHub Pages 的 github.io 地址在微信内抓取不到，不作为默认分享地址。
+用浏览器直接打开 [圣诞请柬.html](./圣诞请柬.html)。插画、贴纸、页面字体和代码都在这一个文件里。`index.html` 是只有约 1.8 KB 的分享入口：只带微信卡片所需的 meta 并立即跳转到 `圣诞请柬.html`，避免微信爬虫解析 5.7 MB 的完整单文件。当前默认分享链接为 GitHub Pages 地址 `https://churing0315.github.io/2026Christmas/?v=2`；同一份构建也可发布到 WorkBuddy 内置托管（用 `PAGE_URL` 指定托管地址重新构建）。
 
 ## 使用
 
@@ -22,11 +22,11 @@
 
 - `og:title`：你收到一份邀请函
 - `og:description`：快来打开看看
-- `og:image`：`assets/share.jpg`（300 × 300 JPEG，需与页面一同部署）
-- `og:url`、`canonical`：分享链接 `https://christmas-invite-67794.app.workbuddy.host/?sharecode=Q5PT2BKPDY`
-- 入口页只负责展示卡片并立即跳转到 `圣诞请柬.html`，跳转地址保留同一个 `sharecode` 查询参数
+- `og:image`：`assets/share-card.jpg`（600 × 600 JPEG，需与页面一同部署；微信对小于 300 像素的图片会降级为纯文字，故不放 300 × 300）
+- `og:url`、`canonical`：分享链接（默认 `https://churing0315.github.io/2026Christmas/?v=2`）
+- 入口页只负责展示卡片并立即跳转到 `圣诞请柬.html`，跳转地址保留同一个查询参数
 
-分享链接配置在 `src/build.cjs` 的 `pageUrl`，`og:image` 与跳转地址由它自动推导并保留同一 `sharecode` 查询参数（托管链接缺少该参数会返回 403）。更换地址后执行 `PAGE_URL=https://你的地址/ node src/build.cjs` 重新构建。微信会缓存抓取结果，修改后需等缓存过期，或用带新查询参数的链接（如 `&v=2`）验证。
+分享链接配置在 `src/build.cjs` 的 `pageUrl`，`og:image` 与跳转地址由它自动推导；仅当地址含 `sharecode`（WorkBuddy 托管链接缺少该参数会返回 403）时，封面地址才带上同一参数。更换地址后执行 `PAGE_URL=https://你的地址/ node src/build.cjs` 重新构建。微信会缓存抓取结果，修改后需等缓存过期，或用带新查询参数的链接验证。
 
 ## 修改与验证
 
