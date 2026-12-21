@@ -1,6 +1,6 @@
 # 猪猪小屋 · 2026 圣诞请柬
 
-用浏览器直接打开 [圣诞请柬.html](./圣诞请柬.html)。插画、贴纸、页面字体和代码都在这一个文件里。构建会同时生成内容相同的 `index.html`，部署到 GitHub Pages 后可通过根地址 `https://churing0315.github.io/2026Christmas/` 访问。
+用浏览器直接打开 [圣诞请柬.html](./圣诞请柬.html)。插画、贴纸、页面字体和代码都在这一个文件里。构建会同时生成内容相同的 `index.html`，用于部署；当前微信分享链接由 WorkBuddy 内置托管发布（`https://christmas-invite-67794.app.workbuddy.host/?sharecode=Q5PT2BKPDY`）。GitHub Pages 地址在微信内无法被抓取生成卡片，不再作为默认分享地址。
 
 ## 使用
 
@@ -23,9 +23,9 @@
 - `og:title`：你收到一份邀请函
 - `og:description`：快来打开看看
 - `og:image`：`assets/share.jpg`（300 × 300 JPEG，需与页面一同部署）
-- `og:url`、`canonical`：站点根地址
+- `og:url`、`canonical`：分享链接 `https://christmas-invite-67794.app.workbuddy.host/?sharecode=Q5PT2BKPDY`
 
-站点地址配置在 `src/build.cjs` 的 `siteUrl`（默认 `https://churing0315.github.io/2026Christmas`，末尾不带斜杠）。更换域名后执行 `SITE_URL=https://你的域名 node src/build.cjs` 重新构建。微信会缓存抓取结果，修改后需等缓存过期，或用带新查询参数的链接验证。
+分享链接配置在 `src/build.cjs` 的 `pageUrl`，`og:image` 由它自动推导并保留同一 `sharecode` 查询参数（托管链接缺少该参数会返回 403）。更换地址后执行 `PAGE_URL=https://你的地址/ node src/build.cjs` 重新构建。微信会缓存抓取结果，修改后需等缓存过期，或用带新查询参数的链接验证。
 
 ## 修改与验证
 
