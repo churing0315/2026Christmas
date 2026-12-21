@@ -1,6 +1,6 @@
 # 猪猪小屋 · 2026 圣诞请柬
 
-用浏览器直接打开 [圣诞请柬.html](./圣诞请柬.html)。插画、贴纸、页面字体和代码都在这一个文件里。要发布到静态网站，可以上传该文件并将其命名为 `index.html`。
+用浏览器直接打开 [圣诞请柬.html](./圣诞请柬.html)。插画、贴纸、页面字体和代码都在这一个文件里。构建会同时生成内容相同的 `index.html`，部署到 GitHub Pages 后可通过根地址 `https://churing0315.github.io/2026Christmas/` 访问。
 
 ## 使用
 
@@ -16,9 +16,20 @@
 
 姓名、签名和贴纸仅保存在当前页的内存中。点「上一步」可继续修改，关闭或刷新前请保存图片。页面不会发送姓名、签名或出席记录。
 
+## 微信分享卡片
+
+链接在微信中分享时的预览卡片由 `src/index.html` 头部的 Open Graph 标签决定：
+
+- `og:title`：你收到一份邀请函
+- `og:description`：快来打开看看
+- `og:image`：`assets/share.jpg`（300 × 300 JPEG，需与页面一同部署）
+- `og:url`、`canonical`：站点根地址
+
+站点地址配置在 `src/build.cjs` 的 `siteUrl`（默认 `https://churing0315.github.io/2026Christmas`，末尾不带斜杠）。更换域名后执行 `SITE_URL=https://你的域名 node src/build.cjs` 重新构建。微信会缓存抓取结果，修改后需等缓存过期，或用带新查询参数的链接验证。
+
 ## 修改与验证
 
 - 页面结构、样式和交互分别在 `src/index.html`、`src/style.css`、`src/app.js`。源文件含资源占位符，请打开构建后的 HTML 体验。
-- 在本目录执行 `node src/build.cjs` 重新生成单文件，只需要 Node.js。字体使用站酷快乐体的静态文案子集，授权见 `assets/OFL.txt`。其他文字采用设备可用字体。
+- 在本目录执行 `node src/build.cjs` 重新生成 `圣诞请柬.html` 和 `index.html`，只需要 Node.js。字体使用站酷快乐体的静态文案子集，授权见 `assets/OFL.txt`。其他文字采用设备可用字体。
 - 测试使用 Node.js、Playwright、pngjs 和本机 Chrome。执行 `node --test --test-reporter=spec tests/invitation.test.cjs` 检查模拟触摸、鼠标、尺寸适配和 PNG 内容。执行 `node tests/preview.cjs` 生成预览及流程截图。
 - [插画资源](./assets/)和[内置图像生成工具的提示词](./插画提示词.md)随项目保存。
