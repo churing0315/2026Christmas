@@ -1,0 +1,6 @@
+/tests/checks/
+/assets/click.mp3
+/assets/Clicked_In.wav
+node_modules/
+Thumbs.db
+.DS_Store
